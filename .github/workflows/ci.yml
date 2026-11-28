@@ -1,0 +1,38 @@
+# Calidad en cada push y pull request: lint, tipos, pruebas y build de producción.
+# No necesita llaves: sin Supabase la app usa la base en memoria y las pruebas
+# usan un LLM falso, así que todo es determinista.
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      # Toma la versión exacta de "packageManager" en package.json.
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.12.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Tipos
+        run: pnpm typecheck
+      - name: Pruebas
+        run: pnpm test
+      - name: Build
+        run: pnpm build
