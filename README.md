@@ -17,6 +17,7 @@
 ![Groq](https://img.shields.io/badge/Groq_·_gpt--oss-F55036)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
 <br/>
+[![CI](https://github.com/ALFA117/pepe-companero/actions/workflows/ci.yml/badge.svg)](https://github.com/ALFA117/pepe-companero/actions/workflows/ci.yml)
 ![Pruebas](https://img.shields.io/badge/pruebas-395_pasando-2ea44f)
 ![Juez](https://img.shields.io/badge/Juez_IA-29%2F29_casos-2ea44f)
 ![Lighthouse móvil](https://img.shields.io/badge/Lighthouse_móvil-97_rendimiento_·_100_accesibilidad-2ea44f)
@@ -173,7 +174,8 @@ flowchart LR
 | IA | Groq: `gpt-oss-120b` (Juez), `gpt-oss-20b` (Pepe), Whisper (voz) · AI SDK · salidas validadas con zod |
 | WhatsApp | API de WhatsApp Business vía Kapso (Twilio de respaldo) |
 | Calidad | Vitest (395 pruebas, incluidas miles de conversaciones aleatorias contra la máquina de estados) · Lighthouse |
-| Deploy | Vercel |
+| Deploy | Vercel · Docker (imagen standalone) en Foundathyon |
+| CI | GitHub Actions: lint, tipos, pruebas y build en cada push |
 
 ## 🚀 Correrlo en tu compu
 
@@ -200,6 +202,51 @@ Sin llaves de Supabase, todo corre en memoria con un grupo de demo de 45 alumnos
 
 </details>
 
+## 🔒 Seguridad y privacidad
+
+| Riesgo | Cómo se atiende |
+|:--|:--|
+| Datos de menores | El teléfono se guarda con hash SHA-256 con sal (para encontrarlo) y cifrado AES-256-GCM (para escribirle). El audio solo vive en memoria |
+| Acceso a la base | Postgres con Row Level Security activado y sin políticas públicas: solo el servidor lee y escribe; la llave de servicio nunca llega al navegador |
+| Panel del maestro | PIN con comparación en tiempo constante, cookie httpOnly que guarda un hash (no el PIN) y pausa ante intentos fallidos |
+| Webhook de WhatsApp | Verifica la firma HMAC, responde al instante y procesa cada mensaje una sola vez (idempotencia por id) |
+| Entradas | Todo lo que llega se valida con zod (largo de texto, tamaño de audio, formato de los modelos y de las variables de entorno) |
+| Prompt injection | El texto del alumno es un dato para el Juez; Pepe no conoce la solución y un filtro revisa cada mensaje antes de enviarlo |
+| Navegador | Encabezados de seguridad (HSTS, anti-iframe, nosniff, micrófono solo para la app) |
+
+## ✅ Calidad
+
+- **395 pruebas** con Vitest y un LLM falso, para que sean deterministas.
+- **Pruebas de propiedades:** miles de conversaciones aleatorias que comprueban que la máquina de estados nunca se salta escalones ni se queda atorada.
+- **Evaluación del Juez real:** 29 de 29 casos fijos (`pnpm evaluar-juez`).
+- **Retos validados** con un esquema zod al cargar.
+- **CI en cada push:** lint, TypeScript estricto, pruebas y build de producción.
+
+## 🗂️ Estructura
+
+```
+src/
+├── motor/     máquina de estados, Juez, Pepe, filtro anti-respuesta, intenciones y fluidez lectora
+├── retos/     10 retos en JSON (5 de matemáticas, 5 de lectura) y su validación
+├── canales/   WhatsApp: Kapso, Twilio y la lógica común
+├── ia/        modelos configurables, cadena de respaldo y transcripción de voz
+├── db/        repositorio con dos implementaciones: Supabase y memoria
+├── panel/     cálculos del panel, asignar reto y hojas de práctica
+└── app/       páginas (inicio, chat del alumno, panel, demo) y APIs (chat, whatsapp, salud)
+supabase/      migraciones y seed
+scripts/       simulador en terminal, evaluación del Juez y seed de demo
+```
+
+El detalle de cada carpeta y de la arquitectura está en [docs/DESARROLLO.md](docs/DESARROLLO.md).
+
+## 🧭 Limitaciones y siguientes pasos
+
+- **Validación en aula:** lo medido es técnico (pruebas y evaluación del Juez); el siguiente paso es un piloto con un grupo de secundaria.
+- **Cuentas por maestro:** hoy el panel usa un PIN; lo siguiente es Supabase Auth con un grupo por maestro.
+- **Precisión de lectura estimada:** la transcripción tiende a corregir los errores del alumno.
+- **Ventana de WhatsApp:** «Asignar reto» solo escribe dentro de las 24 h desde el último mensaje del alumno.
+- **Límite de la IA gratuita:** con el plan gratis de Groq caben unos 5 mensajes por minuto entre todos; el plan de pago lo quita.
+
 ## 📂 Documentación
 
 | Documento | Para qué |
@@ -207,6 +254,7 @@ Sin llaves de Supabase, todo corre en memoria con un grupo de demo de 45 alumnos
 | [docs/ENTREGA.md](docs/ENTREGA.md) | Ficha de entrega, guion del pitch, costos y fuentes |
 | [docs/DEMO.md](docs/DEMO.md) | Guion de la demo en vivo, paso a paso |
 | [docs/DESARROLLO.md](docs/DESARROLLO.md) | Arquitectura, cómo correrlo, base de datos, deploy y WhatsApp |
+| [docs/PREGUNTAS-FRECUENTES.md](docs/PREGUNTAS-FRECUENTES.md) | Preguntas de producto, arquitectura y seguridad, con respuestas cortas |
 | [docs/NOTAS-DE-DISENO.md](docs/NOTAS-DE-DISENO.md) | Qué se arregló, decisiones de diseño y checklist en celular |
 | [docs/PLAN.md](docs/PLAN.md) | El plan original del hackathon |
 
@@ -218,6 +266,6 @@ Sin llaves de Supabase, todo corre en memoria con un grupo de demo de 45 alumnos
 
 **Pepe no le hace la tarea al alumno: lo hace pensar.**
 
-Hecho con 🩷 en México para el **UniconHub Hack 2026**.
+Hecho con 🩷 en México para el **UniconHub Hack 2026** · Licencia [MIT](LICENSE).
 
 </div>

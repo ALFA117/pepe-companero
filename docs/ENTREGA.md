@@ -34,7 +34,7 @@ En PISA 2022 solo el **34 %** de los estudiantes mexicanos de 15 años alcanzó 
 - **Web:** Next.js 16 + TypeScript + Tailwind, desplegado en Vercel.
 - **Base de datos:** Supabase (Postgres) con RLS.
 - **IA:** modelos abiertos *gpt-oss* (20b para redactar y 120b para evaluar) en Groq. Whisper large-v3-turbo transcribe las notas de voz. El proveedor y el modelo se cambian con una variable de entorno.
-- **Motor:** máquina de estados en TypeScript puro con 317 pruebas automáticas. **El modelo no decide el nivel:** un modelo clasifica la respuesta, el código decide el nivel y otro modelo solo redacta.
+- **Motor:** máquina de estados en TypeScript puro con 395 pruebas automáticas. **El modelo no decide el nivel:** un modelo clasifica la respuesta, el código decide el nivel y otro modelo solo redacta.
 
 ### ¿Por qué el stack se adecúa a México?
 - **Llega por WhatsApp,** sin instalar nada y desde cualquier celular. El celular es el principal dispositivo de los 100 millones de usuarios de internet en México (83.1 % de la población, INEGI ENDUTIH 2024). Usa texto y notas de voz, que consumen pocos datos.
@@ -100,7 +100,7 @@ Cada bloque dice qué criterio de la rúbrica cubre.
 ## 3. Preguntas probables del jurado
 
 - **¿Qué pasa si el alumno insiste en que le den la respuesta?** Pepe no la conoce: no ve la solución. Además, un filtro revisa cada mensaje y, si se le escapa algo, lo cambia por el texto del paso escrito a mano.
-- **¿Y si la IA se equivoca al calificar?** Si la confianza es baja, se trata como parcial y el alumno sigue aprendiendo. El Juez se mide con 29 casos fijos (29 de 29) y el nivel lo decide código con 317 pruebas.
+- **¿Y si la IA se equivoca al calificar?** Si la confianza es baja, se trata como parcial y el alumno sigue aprendiendo. El Juez se mide con 29 casos fijos (29 de 29) y el nivel lo decide código con 395 pruebas.
 - **¿Cómo escala?** Por WhatsApp no hay que instalar nada. El costo de IA es de centavos por alumno y los modelos son abiertos, así que se pueden cambiar de proveedor.
 - **¿Qué datos guardan de los menores?** Nombre, código y la conversación en texto. El audio no se guarda y el teléfono está con hash y cifrado.
 

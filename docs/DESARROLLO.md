@@ -96,6 +96,23 @@ Después corre `pnpm seed-demo`, cambia `BASE_DATOS=auto` y verifica con `pnpm p
 - Cada celular de prueba se activa desde ese celular. Los mensajes del sandbox gastan créditos del proyecto.
 - Los celulares de México llegan como `521…` o `52…`. La app los trata como el mismo número.
 
+## Docker (Foundathyon u otro servidor)
+
+El `Dockerfile` construye una imagen de producción con el modo `standalone` de Next.js:
+
+1. Instala las dependencias con el lockfile congelado (`pnpm install --frozen-lockfile`).
+2. Hace el build.
+3. La imagen final solo lleva el servidor autocontenido (`node server.js`), corre con el usuario sin privilegios `node` y escucha en `0.0.0.0:3000`.
+
+- La imagen no lleva secretos (`.dockerignore` excluye todos los `.env*`): las variables se configuran en la plataforma.
+- La ruta de salud es `/api/salud`: contesta 200 sin tocar la base ni la IA.
+- En arm64 nativo el servidor ocupó unos 88 MB de memoria, así que cabe en un contenedor de 256 MB (`NODE_OPTIONS=--max-old-space-size=160`).
+- El workflow `.github/workflows/foundathyon.yml` despliega en cada push a `main`.
+
+## Integración continua
+
+`.github/workflows/ci.yml` corre `pnpm lint`, `pnpm typecheck`, `pnpm test` y `pnpm build` en cada push y pull request. No necesita llaves: sin Supabase la app usa la base en memoria y las pruebas usan un LLM falso.
+
 ## Modelos
 
 Se configuran con `MODEL_PEPE`, `MODEL_JUEZ` y `MODEL_RESPALDO`, en formato `proveedor:modelo` (`groq`, `google` o `anthropic`).
