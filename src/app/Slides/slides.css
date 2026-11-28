@@ -107,6 +107,7 @@
 .presentacion .equipo { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(32 * var(--u)); }
 .presentacion .miembro { background: var(--claro); border-radius: calc(32 * var(--u)); padding: calc(48 * var(--u)); display: flex; flex-direction: column; align-items: center; gap: calc(24 * var(--u)); }
 .presentacion .inicial { font-family: var(--font-fredoka), Arial, sans-serif; font-size: calc(64 * var(--u)); font-weight: 600; width: calc(128 * var(--u)); height: calc(128 * var(--u)); line-height: calc(128 * var(--u)); text-align: center; border-radius: 999px; background: var(--rosa); color: var(--claro); }
+.presentacion .avatar { width: calc(200 * var(--u)); height: calc(200 * var(--u)); border-radius: 999px; object-fit: cover; border: calc(6 * var(--u)) solid var(--rosa); }
 .presentacion .miembro h3 { font-size: calc(56 * var(--u)); }
 .presentacion .frase { font-family: var(--font-fredoka), Arial, sans-serif; font-size: calc(44 * var(--u)); font-weight: 500; line-height: 1.2; color: var(--claro); }
 .presentacion .ligas { display: flex; flex-wrap: wrap; gap: calc(16 * var(--u)) calc(48 * var(--u)); }

@@ -134,7 +134,11 @@ function Investigacion() {
   );
 }
 
-const EQUIPO = ['ALFA', 'Onii', 'Morita'];
+const EQUIPO = [
+  { nombre: 'ALFA', foto: '/slides/alfa.jpg' },
+  { nombre: 'Diego', foto: '/slides/diego.jpg' },
+  { nombre: 'Morita', foto: '/slides/morita.jpg' },
+];
 
 function Equipo() {
   return (
@@ -146,11 +150,10 @@ function Equipo() {
         <h2>Somos 3</h2>
       </div>
       <div className="equipo">
-        {EQUIPO.map((nombre, i) => (
+        {EQUIPO.map(({ nombre, foto }, i) => (
           <div key={nombre} className="miembro anim" style={{ '--i': i + 1 } as React.CSSProperties}>
-            <p className="inicial" aria-hidden>
-              {nombre[0]}
-            </p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="avatar" src={foto} alt={`Foto de ${nombre}`} />
             <h3>{nombre}</h3>
           </div>
         ))}
