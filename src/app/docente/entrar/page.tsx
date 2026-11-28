@@ -10,7 +10,11 @@ export const metadata = { title: 'Panel del maestro', robots: { index: false, fo
 async function entrar(formData: FormData) {
   'use server';
   const pin = String(formData.get('pin') ?? '');
-  if (!pinCorrecto(pin)) redirect('/docente/entrar?error=1');
+  if (!pinCorrecto(pin)) {
+    // Frena a quien intente adivinar el PIN a fuerza de intentos.
+    await new Promise((r) => setTimeout(r, 1500));
+    redirect('/docente/entrar?error=1');
+  }
   await abrirSesionDocente();
   redirect('/docente');
 }

@@ -58,7 +58,7 @@ export async function POST(req: Request) {
       const audio = form.get('audio');
       codigo = String(form.get('codigo') ?? '');
       id = String(form.get('id') ?? '');
-      if (!codigo || id.length < 8) return error(400, 'Faltan el código o el id');
+      if (!codigo || codigo.length > 40 || id.length < 8 || id.length > 80) return error(400, 'Faltan el código o el id');
       if (!(audio instanceof Blob) || audio.size === 0) return error(400, 'Falta el audio');
       if (audio.size > MAX_AUDIO_BYTES) return error(413, 'La nota de voz es muy larga');
       // El audio solo vive en memoria: se transcribe y se descarta.
