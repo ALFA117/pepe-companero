@@ -107,8 +107,9 @@
 .presentacion .equipo { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(32 * var(--u)); }
 .presentacion .miembro { background: var(--claro); border-radius: calc(32 * var(--u)); padding: calc(24 * var(--u)) calc(24 * var(--u)) calc(20 * var(--u)); display: flex; flex-direction: column; align-items: center; gap: calc(16 * var(--u)); }
 .presentacion .inicial { font-family: var(--font-fredoka), Arial, sans-serif; font-size: calc(64 * var(--u)); font-weight: 600; width: calc(128 * var(--u)); height: calc(128 * var(--u)); line-height: calc(128 * var(--u)); text-align: center; border-radius: 999px; background: var(--rosa); color: var(--claro); }
-.presentacion .avatar { width: calc(340 * var(--u)); height: calc(340 * var(--u)); border-radius: calc(24 * var(--u)); object-fit: cover; }
+.presentacion .avatar { width: calc(300 * var(--u)); height: calc(300 * var(--u)); border-radius: calc(24 * var(--u)); object-fit: cover; }
 .presentacion .miembro h3 { font-size: calc(44 * var(--u)); }
+.presentacion .miembro .rol { font-size: calc(28 * var(--u)); font-weight: 700; color: var(--turquesa-hondo); margin-top: calc(-12 * var(--u)); }
 .presentacion .frase { font-family: var(--font-fredoka), Arial, sans-serif; font-size: calc(44 * var(--u)); font-weight: 500; line-height: 1.2; color: var(--claro); }
 .presentacion .ligas { display: flex; flex-wrap: wrap; gap: calc(16 * var(--u)) calc(48 * var(--u)); }
 .presentacion .ligas p { font-size: calc(32 * var(--u)); color: var(--claro); }

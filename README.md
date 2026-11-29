@@ -247,6 +247,14 @@ El detalle de cada carpeta y de la arquitectura está en [docs/DESARROLLO.md](do
 - **Ventana de WhatsApp:** «Asignar reto» solo escribe dentro de las 24 h desde el último mensaje del alumno.
 - **Límite de la IA gratuita:** con el plan gratis de Groq caben unos 5 mensajes por minuto entre todos; el plan de pago lo quita.
 
+## 👥 Equipo
+
+| | Rol |
+|:--|:--|
+| **ALFA** | Full-stack e IA |
+| **Diego** | Video y pitch |
+| **Morita** | Diseño |
+
 ## 📂 Documentación
 
 | Documento | Para qué |
